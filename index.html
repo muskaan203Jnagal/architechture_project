@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MAHEY Architect Designer — Premium Architecture Studio in Jalandhar, Punjab. Residential, Commercial, Facade & Interior Design.">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <title>MAHEY Architect Designer — Jalandhar, Punjab</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,200;0,300;0,400;0,500;1,300&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <style>
+    /* ── Hero Image Fix ── */
+    .hero-img { opacity: 0.55; }
+    .hero-bg.has-image { position: absolute; inset: 0; }
+
+    /* ── Service card image fix ── */
+    .service-img-wrap { position: relative; overflow: hidden; }
+    .service-img-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── Hero shimmer ── */
+    .hero-shimmer {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: linear-gradient(105deg, rgba(200,169,110,0) 0%, rgba(200,169,110,0.04) 40%, rgba(200,169,110,0) 60%);
+    }
+
+    /* ── WhatsApp float ── */
+    .whatsapp-float {
+      position: fixed; bottom: 32px; right: 32px; z-index: 500;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25d366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 32px rgba(37,211,102,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: float 3s ease infinite;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(37,211,102,0.5); }
+    .whatsapp-float svg { width: 28px; height: 28px; fill: white; }
+
+    /* ── Gallery Strip ── */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      background: var(--black);
+    }
+    .gallery-strip-item {
+      aspect-ratio: 16/9; overflow: hidden; position: relative; cursor: pointer;
+    }
+    .gallery-strip-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s ease;
+      filter: brightness(0.75) saturate(0.8);
+    }
+    .gallery-strip-item:hover img { transform: scale(1.06); filter: brightness(0.9) saturate(1); }
+    .gallery-strip-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.6), transparent 50%);
+    }
+
+    /* ── Projects image fix ── */
+    .project-bg img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.85;
+      transition: transform 0.75s ease, opacity 0.4s;
+    }
+    .project-card:hover .project-bg img { transform: scale(1.05); opacity: 1; }
+
+    /* ── About section image ── */
+    .philosophy-visual img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover; opacity: 0.9;
+    }
+
+    /* ════════════════════════════════
+       WHY CHOOSE US
+    ════════════════════════════════ */
+    .section-why {
+      background: var(--dark2);
+      padding: var(--section-pad-y) var(--section-pad-x);
+    }
+    .why-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+    .why-header .section-label {
+      justify-content: center;
+    }
+    .why-header .section-label::before { display: none; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .why-card {
+      background: var(--dark3);
+      padding: 48px 36px;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--ease-normal), transform var(--ease-slow), background var(--ease-normal);
+      position: relative; overflow: hidden;
+      cursor: default;
+    }
+    .why-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at top left, rgba(200,169,110,0.05), transparent 60%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .why-card:hover { border-color: var(--gold); transform: translateY(-4px); background: var(--dark); }
+    .why-card:hover::before { opacity: 1; }
+
+    .why-icon {
+      font-size: 28px;
+      margin-bottom: 20px;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 56px; height: 56px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(200,169,110,0.2);
+      transition: background var(--ease-fast), transform 0.4s ease;
+    }
+    .why-card:hover .why-icon { background: var(--gold); transform: rotate(8deg); }
+
+    .why-title {
+      font-family: var(--font-condensed);
+      font-size: 14px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--white); margin-bottom: 14px;
+      transition: color var(--ease-normal);
+    }
+    .why-card:hover .why-title { color: var(--gold); }
+
+    .why-desc {
+      font-size: 13.5px; font-weight: 300;
+      color: var(--gray); line-height: 1.85;
+    }
+
+    /* ── Responsive ── */
+    @media(max-width: 1024px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(max-width: 768px) {
+      .gallery-strip { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .whatsapp-float { bottom: 20px; right: 20px; width: 48px; height: 48px; }
+    }
+    @media(max-width: 480px) {
+      .gallery-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Noise -->
+<div class="noise-overlay" aria-hidden="true"></div>
+
+<!-- Page Loader -->
+<div id="page-loader" role="status">
+  <div class="loader-logo">MA<span>HEY</span></div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-num">0%</div>
+</div>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-follower" id="cursor-follower" aria-hidden="true"></div>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/910981511953" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- ══ NAVBAR (injected by utils.js) ══ -->
+<div id="navbar-container"></div>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="hero" id="home" aria-label="Hero">
+  <div class="hero-bg has-image">
+    <img class="hero-img"
+      src="images/hero-bg.jpg"
+      alt="Luxury architecture by MAHEY"
+      loading="eager">
+  </div>
+  <div class="hero-shimmer"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-line" aria-hidden="true"></div>
+  <div class="hero-location" aria-hidden="true">Jalandhar, Punjab — India</div>
+
+  <div class="hero-content">
+    <p class="hero-label">Est. 2020 — Architectural Designer</p>
+    <h1 class="hero-title">
+      DESIGN<br>
+      THAT <span class="accent">DEFINES</span><br>
+      <span class="outline">PUNJAB</span>
+    </h1>
+    <p class="hero-sub">
+      MAHEY Architect Designer — crafting extraordinary homes and spaces across Jalandhar, Punjab. Every project tells a story of precision, ambition, and artistry.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary"><span>View Our Work</span></a>
+      <a href="pages/services.html" class="btn-ghost">Our Services</a>
+    </div>
+  </div>
+
+  <div class="hero-stats" aria-label="Stats">
+    <div class="stat-item">
+      <div class="stat-num"><span data-counter data-target="150" data-suffix="+">150+</span></div>
+      <div class="stat-label">Projects Completed</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num"><span data-counter data-target="5" data-suffix="+">5+</span></div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num"><span data-counter data-target="100" data-suffix="%">100%</span></div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track" id="marquee-track"></div>
+</div>
+
+<!-- ══ GALLERY STRIP ══ -->
+<div class="gallery-strip" aria-label="Project gallery">
+  <div class="gallery-strip-item reveal">
+    <img src="images/luxhouse.jpg" alt="Modern residence by MAHEY" loading="lazy">
+  </div>
+  <div class="gallery-strip-item reveal delay-2">
+    <img src="images/Commercial Architecture.jpg" alt="Commercial design by MAHEY" loading="lazy">
+  </div>
+  <div class="gallery-strip-item reveal delay-3">
+    <img src="images/facade design.jpg" alt="Facade design by MAHEY" loading="lazy">
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════ -->
+<section class="section-services" id="services" aria-label="Services">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">OUR<br><span class="accent">SERVICES</span></h2>
+    </div>
+    <a href="pages/services.html" class="btn-ghost reveal-right delay-2">View All Services</a>
+  </div>
+  <!-- Rendered by main.js from SERVICES_HOME data -->
+  <div class="services-grid" id="services-grid"></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ABOUT / PHILOSOPHY
+══════════════════════════════════════════ -->
+<section class="section-philosophy" id="about" aria-label="About MAHEY">
+  <div class="philosophy-text reveal-left">
+    <p class="section-label">About MAHEY</p>
+    <h2 class="section-title">BUILT ON<br><span class="accent">VISION</span></h2>
+    <blockquote class="philosophy-highlight">
+      Architecture is the art of shaping human experience.
+    </blockquote>
+    <p class="philosophy-body">
+      Based in Jalandhar, Punjab, MAHEY Architect Designer brings together precision engineering and artistic sensibility. We design homes, commercial spaces, and facades that leave a lasting impression — across Punjab and beyond.
+      <br><br>
+      We don't just design buildings. We design the way people feel inside them.
+    </p>
+    <div style="display:flex;gap:40px;margin-bottom:36px;flex-wrap:wrap">
+      <div>
+        <div style="font-family:var(--font-display);font-size:36px;color:var(--gold)">150+</div>
+        <div style="font-family:var(--font-condensed);font-size:10px;letter-spacing:0.2em;color:var(--gray);text-transform:uppercase">Projects</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-display);font-size:36px;color:var(--gold)">5+</div>
+        <div style="font-family:var(--font-condensed);font-size:10px;letter-spacing:0.2em;color:var(--gray);text-transform:uppercase">Years</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-display);font-size:36px;color:var(--gold)">PB</div>
+        <div style="font-family:var(--font-condensed);font-size:10px;letter-spacing:0.2em;color:var(--gray);text-transform:uppercase">Punjab Based</div>
+      </div>
+    </div>
+    <a href="pages/about.html" class="btn-ghost">Read Our Story</a>
+  </div>
+
+  <div class="philosophy-visual reveal-right delay-2">
+    <div class="philosophy-visual-bg"></div>
+    <!-- src patched by main.js if about-visual.jpg not found -->
+    <img src="images/Interior Planning.jpg" alt="MAHEY Architect Designer studio" loading="lazy">
+    <div class="philosophy-badge">
+      <div class="philosophy-badge-num">MAHEY</div>
+      <div class="philosophy-badge-text">Architect Designer</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PROJECTS
+══════════════════════════════════════════ -->
+<section class="section-projects" id="projects" aria-label="Portfolio">
+  <div class="projects-header reveal">
+    <div>
+      <p class="section-label">Our Work</p>
+      <h2 class="section-title">SELECTED<br><span class="accent">PROJECTS</span></h2>
+    </div>
+    <a href="#" class="btn-ghost reveal-right delay-2">All Projects</a>
+  </div>
+  <!-- Rendered by main.js from PROJECTS data -->
+  <div class="projects-grid" id="projects-grid"></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     WHY CHOOSE US
+══════════════════════════════════════════ -->
+<section class="section-why" id="why-us" aria-label="Why Choose MAHEY">
+  <div class="why-header reveal">
+    <p class="section-label">Why MAHEY</p>
+    <h2 class="section-title">WHY<br><span class="accent">CHOOSE US</span></h2>
+    <p style="font-size:15px;font-weight:300;color:var(--gray);max-width:480px;margin:24px auto 0;line-height:1.85">
+      We combine design excellence with engineering precision — because every detail matters when it's your home.
+    </p>
+  </div>
+  <!-- Rendered by main.js from WHY_ITEMS data -->
+  <div class="why-grid" id="why-grid"></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════ -->
+<section class="section-testimonials" aria-label="Client testimonials">
+  <div class="testimonials-header reveal">
+    <p class="section-label">Client Voices</p>
+    <h2 class="section-title">WHAT THEY<br><span class="accent">SAY</span></h2>
+  </div>
+  <!-- Rendered by main.js from TESTIMONIALS data -->
+  <div id="testimonials-container"></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     STATS BAND
+══════════════════════════════════════════ -->
+<div style="background:var(--gold);padding:72px var(--section-pad-x)">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center">
+    <div class="reveal">
+      <div style="font-family:var(--font-display);font-size:clamp(52px,7vw,88px);color:var(--black);letter-spacing:0.04em;line-height:1">
+        <span data-counter data-target="150" data-suffix="+">150+</span>
+      </div>
+      <div style="font-family:var(--font-condensed);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,0,0,0.6);margin-top:6px">Projects Completed</div>
+    </div>
+    <div class="reveal delay-1">
+      <div style="font-family:var(--font-display);font-size:clamp(52px,7vw,88px);color:var(--black);letter-spacing:0.04em;line-height:1">
+        <span data-counter data-target="5" data-suffix="+">5+</span>
+      </div>
+      <div style="font-family:var(--font-condensed);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,0,0,0.6);margin-top:6px">Years Experience</div>
+    </div>
+    <div class="reveal delay-2">
+      <div style="font-family:var(--font-display);font-size:clamp(52px,7vw,88px);color:var(--black);letter-spacing:0.04em;line-height:1">PB</div>
+      <div style="font-family:var(--font-condensed);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,0,0,0.6);margin-top:6px">Punjab Based</div>
+    </div>
+    <div class="reveal delay-3">
+      <div style="font-family:var(--font-display);font-size:clamp(52px,7vw,88px);color:var(--black);letter-spacing:0.04em;line-height:1">
+        <span data-counter data-target="100" data-suffix="%">100%</span>
+      </div>
+      <div style="font-family:var(--font-condensed);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,0,0,0.6);margin-top:6px">Client Satisfaction</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CTA — LET'S BUILD TOGETHER
+══════════════════════════════════════════ -->
+<section class="section-cta" id="contact" aria-label="Contact">
+  <div class="cta-text reveal-left">
+    <p class="section-label">Start Your Project</p>
+    <h2 class="section-title">LET'S BUILD<br>YOUR<br><span class="accent">DREAM HOME</span></h2>
+  </div>
+  <div class="cta-actions reveal-right delay-2">
+    <a href="tel:+910981511953" class="btn-primary"><span>📞 Call Now</span></a>
+    <a href="https://wa.me/910981511953" class="btn-outline" target="_blank" rel="noopener"><span>WhatsApp Us</span></a>
+    <a href="pages/contact.html" class="btn-ghost">View Contact</a>
+  </div>
+</section>
+
+<!-- ══ FOOTER (injected by utils.js) ══ -->
+<div id="footer-container"></div>
+
+<!-- Scripts (order matters) -->
+<script src="js/utils.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/main.js" defer></script>
+
+</body>
+</html>
