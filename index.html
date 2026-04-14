@@ -8,29 +8,32 @@
   <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
   <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
   <title>MAHEY Architect Designer — Jalandhar, Punjab</title>
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,200;0,300;0,400;0,500;1,300&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
+
   <style>
-    /* ── Extra polish for image cards ── */
+    /* ── Hero Image Fix ── */
     .hero-img { opacity: 0.55; }
+    .hero-bg.has-image { position: absolute; inset: 0; }
+
+    /* ── Service card image fix ── */
     .service-img-wrap { position: relative; overflow: hidden; }
     .service-img-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-    /* Image overlay shimmer on hero */
+    /* ── Hero shimmer ── */
     .hero-shimmer {
       position: absolute; inset: 0; z-index: 2; pointer-events: none;
-      background: linear-gradient(
-        105deg,
-        rgba(200,169,110,0) 0%,
-        rgba(200,169,110,0.04) 40%,
-        rgba(200,169,110,0) 60%
-      );
+      background: linear-gradient(105deg, rgba(200,169,110,0) 0%, rgba(200,169,110,0.04) 40%, rgba(200,169,110,0) 60%);
     }
 
-    /* WhatsApp float button */
+    /* ── WhatsApp float ── */
     .whatsapp-float {
       position: fixed; bottom: 32px; right: 32px; z-index: 500;
       width: 56px; height: 56px; border-radius: 50%;
@@ -40,13 +43,10 @@
       transition: transform 0.2s, box-shadow 0.2s;
       animation: float 3s ease infinite;
     }
-    .whatsapp-float:hover {
-      transform: scale(1.1);
-      box-shadow: 0 12px 40px rgba(37,211,102,0.5);
-    }
+    .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(37,211,102,0.5); }
     .whatsapp-float svg { width: 28px; height: 28px; fill: white; }
 
-    /* Gallery strip between sections */
+    /* ── Gallery Strip ── */
     .gallery-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -61,17 +61,13 @@
       transition: transform 0.7s ease;
       filter: brightness(0.75) saturate(0.8);
     }
-    .gallery-strip-item:hover img {
-      transform: scale(1.06);
-      filter: brightness(0.9) saturate(1);
-    }
+    .gallery-strip-item:hover img { transform: scale(1.06); filter: brightness(0.9) saturate(1); }
     .gallery-strip-item::after {
-      content: '';
-      position: absolute; inset: 0;
+      content: ''; position: absolute; inset: 0;
       background: linear-gradient(to top, rgba(8,8,8,0.6), transparent 50%);
     }
 
-    /* Projects: real image display */
+    /* ── Projects image fix ── */
     .project-bg img {
       position: absolute; inset: 0;
       width: 100%; height: 100%; object-fit: cover;
@@ -80,33 +76,100 @@
     }
     .project-card:hover .project-bg img { transform: scale(1.05); opacity: 1; }
 
-    /* About section image */
+    /* ── About section image ── */
     .philosophy-visual img {
       position: absolute; inset: 0;
       width: 100%; height: 100%; object-fit: cover; opacity: 0.9;
     }
 
-    @media(max-width:768px) {
+    /* ════════════════════════════════
+       WHY CHOOSE US
+    ════════════════════════════════ */
+    .section-why {
+      background: var(--dark2);
+      padding: var(--section-pad-y) var(--section-pad-x);
+    }
+    .why-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+    .why-header .section-label {
+      justify-content: center;
+    }
+    .why-header .section-label::before { display: none; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .why-card {
+      background: var(--dark3);
+      padding: 48px 36px;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--ease-normal), transform var(--ease-slow), background var(--ease-normal);
+      position: relative; overflow: hidden;
+      cursor: default;
+    }
+    .why-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at top left, rgba(200,169,110,0.05), transparent 60%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .why-card:hover { border-color: var(--gold); transform: translateY(-4px); background: var(--dark); }
+    .why-card:hover::before { opacity: 1; }
+
+    .why-icon {
+      font-size: 28px;
+      margin-bottom: 20px;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 56px; height: 56px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(200,169,110,0.2);
+      transition: background var(--ease-fast), transform 0.4s ease;
+    }
+    .why-card:hover .why-icon { background: var(--gold); transform: rotate(8deg); }
+
+    .why-title {
+      font-family: var(--font-condensed);
+      font-size: 14px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--white); margin-bottom: 14px;
+      transition: color var(--ease-normal);
+    }
+    .why-card:hover .why-title { color: var(--gold); }
+
+    .why-desc {
+      font-size: 13.5px; font-weight: 300;
+      color: var(--gray); line-height: 1.85;
+    }
+
+    /* ── Responsive ── */
+    @media(max-width: 1024px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(max-width: 768px) {
       .gallery-strip { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
       .whatsapp-float { bottom: 20px; right: 20px; width: 48px; height: 48px; }
     }
-    @media(max-width:480px) {
+    @media(max-width: 480px) {
       .gallery-strip { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
+<!-- Noise -->
 <div class="noise-overlay" aria-hidden="true"></div>
 
-<!-- Loader -->
+<!-- Page Loader -->
 <div id="page-loader" role="status">
   <div class="loader-logo">MA<span>HEY</span></div>
   <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
   <div class="loader-num">0%</div>
 </div>
 
-<!-- Cursor -->
+<!-- Custom Cursor -->
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 <div class="cursor-follower" id="cursor-follower" aria-hidden="true"></div>
 
@@ -117,10 +180,12 @@
   </svg>
 </a>
 
-<!-- Navbar -->
+<!-- ══ NAVBAR (injected by utils.js) ══ -->
 <div id="navbar-container"></div>
 
-<!-- ══ HERO ══ -->
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
 <section class="hero" id="home" aria-label="Hero">
   <div class="hero-bg has-image">
     <img class="hero-img"
@@ -180,17 +245,19 @@
 <!-- ══ GALLERY STRIP ══ -->
 <div class="gallery-strip" aria-label="Project gallery">
   <div class="gallery-strip-item reveal">
-    <img src="images/house1.jpg" alt="Modern residence by MAHEY" loading="lazy">
+    <img src="images/luxhouse.jpg" alt="Modern residence by MAHEY" loading="lazy">
   </div>
   <div class="gallery-strip-item reveal delay-2">
-    <img src="images/house2.jpg" alt="Luxury villa by MAHEY" loading="lazy">
+    <img src="images/Commercial Architecture.jpg" alt="Commercial design by MAHEY" loading="lazy">
   </div>
   <div class="gallery-strip-item reveal delay-3">
-    <img src="images/house3.jpg" alt="Contemporary design by MAHEY" loading="lazy">
+    <img src="images/facade design.jpg" alt="Facade design by MAHEY" loading="lazy">
   </div>
 </div>
 
-<!-- ══ SERVICES ══ -->
+<!-- ══════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════ -->
 <section class="section-services" id="services" aria-label="Services">
   <div class="section-header reveal">
     <div>
@@ -199,15 +266,20 @@
     </div>
     <a href="pages/services.html" class="btn-ghost reveal-right delay-2">View All Services</a>
   </div>
+  <!-- Rendered by main.js from SERVICES_HOME data -->
   <div class="services-grid" id="services-grid"></div>
 </section>
 
-<!-- ══ ABOUT ══ -->
+<!-- ══════════════════════════════════════════
+     ABOUT / PHILOSOPHY
+══════════════════════════════════════════ -->
 <section class="section-philosophy" id="about" aria-label="About MAHEY">
   <div class="philosophy-text reveal-left">
     <p class="section-label">About MAHEY</p>
     <h2 class="section-title">BUILT ON<br><span class="accent">VISION</span></h2>
-    <blockquote class="philosophy-highlight">Architecture is the art of shaping human experience.</blockquote>
+    <blockquote class="philosophy-highlight">
+      Architecture is the art of shaping human experience.
+    </blockquote>
     <p class="philosophy-body">
       Based in Jalandhar, Punjab, MAHEY Architect Designer brings together precision engineering and artistic sensibility. We design homes, commercial spaces, and facades that leave a lasting impression — across Punjab and beyond.
       <br><br>
@@ -227,11 +299,13 @@
         <div style="font-family:var(--font-condensed);font-size:10px;letter-spacing:0.2em;color:var(--gray);text-transform:uppercase">Punjab Based</div>
       </div>
     </div>
-    <a href="#contact" class="btn-ghost">Get in Touch</a>
+    <a href="pages/about.html" class="btn-ghost">Read Our Story</a>
   </div>
+
   <div class="philosophy-visual reveal-right delay-2">
     <div class="philosophy-visual-bg"></div>
-    <img src="images/about-visual.jpg" alt="MAHEY Architect Designer studio" loading="lazy">
+    <!-- src patched by main.js if about-visual.jpg not found -->
+    <img src="images/Interior Planning.jpg" alt="MAHEY Architect Designer studio" loading="lazy">
     <div class="philosophy-badge">
       <div class="philosophy-badge-num">MAHEY</div>
       <div class="philosophy-badge-text">Architect Designer</div>
@@ -239,7 +313,9 @@
   </div>
 </section>
 
-<!-- ══ PROJECTS ══ -->
+<!-- ══════════════════════════════════════════
+     PROJECTS
+══════════════════════════════════════════ -->
 <section class="section-projects" id="projects" aria-label="Portfolio">
   <div class="projects-header reveal">
     <div>
@@ -248,35 +324,89 @@
     </div>
     <a href="#" class="btn-ghost reveal-right delay-2">All Projects</a>
   </div>
+  <!-- Rendered by main.js from PROJECTS data -->
   <div class="projects-grid" id="projects-grid"></div>
 </section>
 
-<!-- ══ TESTIMONIALS ══ -->
+<!-- ══════════════════════════════════════════
+     WHY CHOOSE US
+══════════════════════════════════════════ -->
+<section class="section-why" id="why-us" aria-label="Why Choose MAHEY">
+  <div class="why-header reveal">
+    <p class="section-label">Why MAHEY</p>
+    <h2 class="section-title">WHY<br><span class="accent">CHOOSE US</span></h2>
+    <p style="font-size:15px;font-weight:300;color:var(--gray);max-width:480px;margin:24px auto 0;line-height:1.85">
+      We combine design excellence with engineering precision — because every detail matters when it's your home.
+    </p>
+  </div>
+  <!-- Rendered by main.js from WHY_ITEMS data -->
+  <div class="why-grid" id="why-grid"></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════ -->
 <section class="section-testimonials" aria-label="Client testimonials">
   <div class="testimonials-header reveal">
     <p class="section-label">Client Voices</p>
     <h2 class="section-title">WHAT THEY<br><span class="accent">SAY</span></h2>
   </div>
+  <!-- Rendered by main.js from TESTIMONIALS data -->
   <div id="testimonials-container"></div>
 </section>
 
-<!-- ══ CONTACT CTA ══ -->
-<section class="section-cta" id="contact-cta" aria-label="Contact">
+<!-- ══════════════════════════════════════════
+     STATS BAND
+══════════════════════════════════════════ -->
+<div style="background:var(--gold);padding:72px var(--section-pad-x)">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center">
+    <div class="reveal">
+      <div style="font-family:var(--font-display);font-size:clamp(52px,7vw,88px);color:var(--black);letter-spacing:0.04em;line-height:1">
+        <span data-counter data-target="150" data-suffix="+">150+</span>
+      </div>
+      <div style="font-family:var(--font-condensed);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,0,0,0.6);margin-top:6px">Projects Completed</div>
+    </div>
+    <div class="reveal delay-1">
+      <div style="font-family:var(--font-display);font-size:clamp(52px,7vw,88px);color:var(--black);letter-spacing:0.04em;line-height:1">
+        <span data-counter data-target="5" data-suffix="+">5+</span>
+      </div>
+      <div style="font-family:var(--font-condensed);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,0,0,0.6);margin-top:6px">Years Experience</div>
+    </div>
+    <div class="reveal delay-2">
+      <div style="font-family:var(--font-display);font-size:clamp(52px,7vw,88px);color:var(--black);letter-spacing:0.04em;line-height:1">PB</div>
+      <div style="font-family:var(--font-condensed);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,0,0,0.6);margin-top:6px">Punjab Based</div>
+    </div>
+    <div class="reveal delay-3">
+      <div style="font-family:var(--font-display);font-size:clamp(52px,7vw,88px);color:var(--black);letter-spacing:0.04em;line-height:1">
+        <span data-counter data-target="100" data-suffix="%">100%</span>
+      </div>
+      <div style="font-family:var(--font-condensed);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(0,0,0,0.6);margin-top:6px">Client Satisfaction</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CTA — LET'S BUILD TOGETHER
+══════════════════════════════════════════ -->
+<section class="section-cta" id="contact" aria-label="Contact">
   <div class="cta-text reveal-left">
     <p class="section-label">Start Your Project</p>
-    <h2 class="section-title">LET'S<br>BUILD<br><span class="accent">TOGETHER</span></h2>
+    <h2 class="section-title">LET'S BUILD<br>YOUR<br><span class="accent">DREAM HOME</span></h2>
   </div>
   <div class="cta-actions reveal-right delay-2">
     <a href="tel:+910981511953" class="btn-primary"><span>📞 Call Now</span></a>
     <a href="https://wa.me/910981511953" class="btn-outline" target="_blank" rel="noopener"><span>WhatsApp Us</span></a>
+    <a href="pages/contact.html" class="btn-ghost">View Contact</a>
   </div>
 </section>
 
-<!-- Footer -->
+<!-- ══ FOOTER (injected by utils.js) ══ -->
 <div id="footer-container"></div>
 
+<!-- Scripts (order matters) -->
 <script src="js/utils.js" defer></script>
 <script src="js/data.js" defer></script>
 <script src="js/main.js" defer></script>
+
 </body>
 </html>

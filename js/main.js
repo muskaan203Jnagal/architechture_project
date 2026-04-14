@@ -1,151 +1,173 @@
 /* ════════════════════════════════════════════
-   main.js — Home Page (index.html) Entry Point
+   main.js — Homepage Renderer
    MAHEY Architect Designer
-   Depends on: utils.js, data.js
 ════════════════════════════════════════════ */
 
-'use strict';
+/* ── Services Grid (Homepage Preview) ── */
+function renderServicesGrid() {
+  const grid = document.getElementById('services-grid');
+  if (!grid || typeof SERVICES_HOME === 'undefined') return;
 
-function buildNavbar(data, activePage) {
-  const links = data.links
-    .map((l) => {
-      const isActive = l.href === activePage || l.active;
-      return `<li><a href="${l.href}"${isActive ? ' class="active"' : ''}>${l.label}</a></li>`;
-    })
-    .join('');
-  const drawerLinks = data.links.map((l) => `<a href="${l.href}">${l.label}</a>`).join('');
-  return `
-<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-  <a href="index.html" class="nav-logo">${data.logo}</a>
-  <ul class="nav-links" aria-label="Desktop navigation">${links}</ul>
-  <div class="nav-right">
-    <a href="${data.cta.href}" class="nav-cta">${data.cta.label}</a>
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-<div class="nav-drawer" id="nav-drawer" role="dialog" aria-label="Mobile navigation">
-  ${drawerLinks}
-  <a href="${data.cta.href}" class="nav-cta">${data.cta.label}</a>
-</div>`;
-}
+  grid.innerHTML = SERVICES_HOME.map((s, i) => /* html */`
+    <article class="service-card reveal delay-${i + 1}" tabindex="0" aria-label="${s.name}">
+      <div class="service-img-wrap">
+        <img src="${s.img}" alt="${s.alt}" loading="lazy">
+      </div>
+      <div class="service-body">
+        <div class="service-num">${s.num}</div>
+        <div class="service-name">${s.name}</div>
+        <p class="service-desc">${s.desc}</p>
+      </div>
+      <a href="${PAGES}${s.href}" class="service-arrow" aria-label="View ${s.name}">→</a>
+    </article>
+  `).join('');
 
-function buildServiceCards(services) {
-  return services.map((s, i) => `
-<div class="service-card reveal delay-${i + 1}">
-  <div class="service-img-wrap">
-    <div class="service-img-bg" style="background:${s.bg}"></div>
-    <img src="${s.img}" alt="${s.name}" data-bg-fallback="${s.bg}" loading="lazy" onerror="this.style.display='none'">
-  </div>
-  <div class="service-body">
-    <div class="service-num">${s.num}</div>
-    <div class="service-name">${s.name}</div>
-    <p class="service-desc">${s.desc}</p>
-  </div>
-  <div class="service-arrow" aria-hidden="true">→</div>
-</div>`).join('');
-}
-
-function buildProjectCards(projects) {
-  return projects.map((p, i) => `
-<div class="project-card ${p.size} reveal delay-${i + 1}">
-  <div class="project-bg" style="background:${p.bg}">
-    <img src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.style.display='none'">
-  </div>
-  <div class="project-grid-overlay"></div>
-  <div class="project-label-static">
-    <div class="project-tag">${p.tag}</div>
-  </div>
-  <div class="project-info">
-    <div class="project-tag">${p.tag}</div>
-    <div class="project-title">${p.title}</div>
-    <span class="project-view-btn">View Project</span>
-  </div>
-</div>`).join('');
-}
-
-function buildTestimonials(testimonials) {
-  const cards = testimonials.map((t) => `
-<div class="testimonial-card">
-  <div class="testimonial-quote">"</div>
-  <p class="testimonial-text">${t.quote}</p>
-  <div class="testimonial-author">
-    <div class="testimonial-avatar">${t.initial}</div>
-    <div>
-      <div class="testimonial-name">${t.name}</div>
-      <div class="testimonial-role">${t.role}</div>
-    </div>
-  </div>
-</div>`).join('');
-  const dots = testimonials.map((_, i) =>
-    `<span class="t-dot${i === 0 ? ' active' : ''}" aria-label="Testimonial ${i + 1}"></span>`
-  ).join('');
-  return `
-<div class="testimonials-track-wrap">
-  <div class="testimonials-track">${cards}</div>
-</div>
-<div class="testimonials-nav">
-  <button class="t-nav-btn t-prev" aria-label="Previous">←</button>
-  <div class="t-dots">${dots}</div>
-  <button class="t-nav-btn t-next" aria-label="Next">→</button>
-</div>`;
-}
-
-function buildFooter(data) {
-  const cols = data.columns.map((col) => `
-<div class="footer-col">
-  <h4>${col.heading}</h4>
-  <ul>${col.links.map((l) => `<li><a href="${l.href}">${l.label}</a></li>`).join('')}</ul>
-</div>`).join('');
-  const socials = data.socials.map((s) => `<a href="${s.href}" aria-label="${s.label}">${s.label}</a>`).join('');
-  return `
-<footer class="site-footer" id="contact">
-  <div class="footer-top">
-    <div class="footer-brand">
-      <a href="index.html" class="nav-logo">${SITE_DATA.nav.logo}</a>
-      <p>${data.brand}</p>
-    </div>
-    ${cols}
-  </div>
-  <div class="footer-bottom">
-    <p>${data.copy}</p>
-    <div class="footer-socials">${socials}</div>
-  </div>
-</footer>`;
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  initLoader(() => { document.body.classList.add('loaded'); });
-
-  const navContainer    = document.getElementById('navbar-container');
-  const footerContainer = document.getElementById('footer-container');
-  if (navContainer)    navContainer.innerHTML    = buildNavbar(SITE_DATA.nav, 'index.html');
-  if (footerContainer) footerContainer.innerHTML = buildFooter(SITE_DATA.footer);
-
-  const servicesGrid = document.getElementById('services-grid');
-  if (servicesGrid) servicesGrid.innerHTML = buildServiceCards(SITE_DATA.services);
-
-  const projectsGrid = document.getElementById('projects-grid');
-  if (projectsGrid) projectsGrid.innerHTML = buildProjectCards(SITE_DATA.projects);
-
-  const testimonialsContainer = document.getElementById('testimonials-container');
-  if (testimonialsContainer) testimonialsContainer.innerHTML = buildTestimonials(SITE_DATA.testimonials);
-
-  buildMarquee(document.getElementById('marquee-track'), SITE_DATA.marquee);
-
-  initNavScroll(document.getElementById('navbar'));
-  initMobileNav(document.getElementById('hamburger'), document.getElementById('nav-drawer'));
-  initScrollReveal();
-  initCursor(document.getElementById('cursor'), document.getElementById('cursor-follower'));
-  initCounters();
-  initTestimonialsSlider();
-  initImgFallbacks();
-  initParallax();
-  initActiveNav();
-
-  document.addEventListener('click', (e) => {
-    const card = e.target.closest('.service-card');
-    if (card) window.location.href = 'pages/services.html';
+  // Re-observe new elements
+  document.querySelectorAll('#services-grid .reveal').forEach(el => {
+    el.classList.remove('visible');
   });
+  if (typeof initScrollReveal === 'function') initScrollReveal();
+}
+
+/* ── Projects Grid ── */
+function renderProjectsGrid() {
+  const grid = document.getElementById('projects-grid');
+  if (!grid || typeof PROJECTS === 'undefined') return;
+
+  grid.innerHTML = PROJECTS.map((p, i) => /* html */`
+    <article class="project-card ${p.size} reveal delay-${i + 1}" tabindex="0" aria-label="${p.title}">
+      <div class="project-bg">
+        <img src="${p.img}" alt="${p.alt}" loading="lazy">
+      </div>
+      <div class="project-grid-overlay" aria-hidden="true"></div>
+      <div class="project-label-static">
+        <span class="project-tag">${p.tag}</span>
+      </div>
+      <div class="project-info">
+        <span class="project-tag">${p.tag}</span>
+        <h3 class="project-title">${p.title}</h3>
+        <span class="project-view-btn">View Project</span>
+      </div>
+    </article>
+  `).join('');
+
+  if (typeof initScrollReveal === 'function') initScrollReveal();
+}
+
+/* ── Testimonials Slider ── */
+function renderTestimonials() {
+  const container = document.getElementById('testimonials-container');
+  if (!container || typeof TESTIMONIALS === 'undefined') return;
+
+  let current = 0;
+
+  container.innerHTML = /* html */`
+    <div class="testimonials-track-wrap">
+      <div class="testimonials-track" id="t-track">
+        ${TESTIMONIALS.map(t => /* html */`
+          <div class="testimonial-card">
+            <div class="testimonial-quote">"</div>
+            <p class="testimonial-text">${t.text}</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">${t.initials}</div>
+              <div>
+                <div class="testimonial-name">${t.name}</div>
+                <div class="testimonial-role">${t.role}</div>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="testimonials-nav">
+      <button class="t-nav-btn" id="t-prev" aria-label="Previous">←</button>
+      <div class="t-dots">
+        ${TESTIMONIALS.map((_, i) => `<span class="t-dot ${i === 0 ? 'active' : ''}" data-idx="${i}"></span>`).join('')}
+      </div>
+      <button class="t-nav-btn" id="t-next" aria-label="Next">→</button>
+    </div>
+  `;
+
+  const track   = document.getElementById('t-track');
+  const dots    = container.querySelectorAll('.t-dot');
+  const perView = window.innerWidth > 768 ? 2 : 1;
+
+  function goTo(idx) {
+    const maxIdx = Math.max(0, TESTIMONIALS.length - perView);
+    current = Math.max(0, Math.min(idx, maxIdx));
+    const cardW = track.querySelector('.testimonial-card').offsetWidth + 28;
+    track.style.transform = `translateX(-${current * cardW}px)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  document.getElementById('t-prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('t-next').addEventListener('click', () => goTo(current + 1));
+  dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.idx)));
+
+  // Auto-play
+  let autoPlay = setInterval(() => goTo((current + 1) % TESTIMONIALS.length), 5000);
+  container.addEventListener('mouseenter', () => clearInterval(autoPlay));
+  container.addEventListener('mouseleave', () => {
+    autoPlay = setInterval(() => goTo((current + 1) % TESTIMONIALS.length), 5000);
+  });
+}
+
+/* ── Why Choose Us ── */
+function renderWhyGrid() {
+  const grid = document.getElementById('why-grid');
+  if (!grid || typeof WHY_ITEMS === 'undefined') return;
+
+  grid.innerHTML = WHY_ITEMS.map((item, i) => /* html */`
+    <div class="why-card reveal delay-${(i % 3) + 1}">
+      <div class="why-icon">${item.icon}</div>
+      <h3 class="why-title">${item.title}</h3>
+      <p class="why-desc">${item.desc}</p>
+    </div>
+  `).join('');
+
+  if (typeof initScrollReveal === 'function') initScrollReveal();
+}
+
+/* ── Gallery Strip Images ── */
+function patchGalleryStrip() {
+  const items = document.querySelectorAll('.gallery-strip-item img');
+  const imgs = [
+    'images/luxhouse.jpg',
+    'images/Commercial Architecture.jpg',
+    'images/facade design.jpg',
+  ];
+  items.forEach((img, i) => {
+    if (!img.getAttribute('src') || img.getAttribute('src').includes('house1') || img.getAttribute('src').includes('house2') || img.getAttribute('src').includes('house3')) {
+      if (imgs[i]) img.src = imgs[i];
+    }
+  });
+}
+
+/* ── About Visual ── */
+function patchAboutVisual() {
+  const img = document.querySelector('.philosophy-visual img');
+  if (img && (img.getAttribute('src').includes('about-visual') || !img.getAttribute('src'))) {
+    img.src = 'images/Interior Planning.jpg';
+  }
+}
+
+/* ── Init ── */
+document.addEventListener('DOMContentLoaded', () => {
+  // Wait for utils.js to load components
+  const boot = () => {
+    buildMarquee(MARQUEE_ITEMS);
+    renderServicesGrid();
+    renderProjectsGrid();
+    renderTestimonials();
+    renderWhyGrid();
+    patchGalleryStrip();
+    patchAboutVisual();
+  };
+
+  // If utils.js already loaded, run immediately
+  if (typeof buildMarquee === 'function') {
+    boot();
+  } else {
+    window.addEventListener('load', boot);
+  }
 });

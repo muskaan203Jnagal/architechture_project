@@ -1,125 +1,110 @@
 /* ════════════════════════════════════════════
-   services.js — Services Page
+   services.js — Services Page Renderer
    MAHEY Architect Designer
-   Depends on: utils.js, data.js
 ════════════════════════════════════════════ */
 
-'use strict';
+/* ── Full Services Grid ── */
+function renderServicesFullGrid() {
+  const grid = document.getElementById('services-full-grid');
+  if (!grid || typeof SERVICES_FULL === 'undefined') return;
 
-function buildNavbar(data) {
-  const links = data.links
-    .map((l) => {
-      const isActive = l.href === 'pages/services.html';
-      return `<li><a href="${l.href}"${isActive ? ' class="active"' : ''}>${l.label}</a></li>`;
-    })
-    .join('');
-  const drawerLinks = data.links.map((l) => `<a href="${l.href}">${l.label}</a>`).join('');
-  return `
-<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-  <a href="../index.html" class="nav-logo">${data.logo}</a>
-  <ul class="nav-links" aria-label="Desktop navigation">${links}</ul>
-  <div class="nav-right">
-    <a href="${data.cta.href}" class="nav-cta">${data.cta.label}</a>
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-<div class="nav-drawer" id="nav-drawer" role="dialog" aria-label="Mobile navigation">
-  ${drawerLinks}
-  <a href="${data.cta.href}" class="nav-cta">${data.cta.label}</a>
-</div>`;
+  grid.innerHTML = SERVICES_FULL.map((s, i) => /* html */`
+    <article class="service-full-card reveal delay-${(i % 2) + 1}" tabindex="0">
+      <div class="service-full-img">
+        <img src="${s.img}" alt="${s.alt}" loading="lazy">
+      </div>
+      <div class="service-full-body">
+        <div class="service-full-num">${s.num}</div>
+        <div class="service-full-name">${s.name}</div>
+        <p class="service-full-desc">${s.desc}</p>
+        <div class="service-features">
+          ${s.features.map(f => `<span class="service-feature-item">${f}</span>`).join('')}
+        </div>
+        <a href="contact.html" class="btn-ghost">Start Project →</a>
+      </div>
+    </article>
+  `).join('');
+
+  if (typeof initScrollReveal === 'function') initScrollReveal();
 }
 
-function buildServicesFullGrid(services) {
-  return services.map((s, i) => `
-<div class="service-full-card reveal delay-${(i % 2) + 1}">
-  <div class="service-full-img">
-    <div class="service-full-img-bg" style="background:${s.bg}"></div>
-    <img src="${s.img}" alt="${s.name}" loading="lazy" onerror="this.style.display='none'">
-  </div>
-  <div class="service-full-body">
-    <div class="service-full-num">${s.num}</div>
-    <div class="service-full-name">${s.name}</div>
-    <p class="service-full-desc">${s.desc}</p>
-    <div class="service-features">
-      ${s.features.map((f) => `<span class="service-feature-item">${f}</span>`).join('')}
+/* ── Process Steps ── */
+function renderProcessGrid() {
+  const grid = document.getElementById('process-grid');
+  if (!grid || typeof PROCESS_STEPS === 'undefined') return;
+
+  grid.innerHTML = PROCESS_STEPS.map((step, i) => /* html */`
+    <div class="process-step reveal delay-${i + 1}">
+      <div class="process-step-num">${step.num}</div>
+      <div class="process-icon">${step.icon}</div>
+      <div class="process-step-title">${step.title}</div>
+      <p class="process-step-desc">${step.desc}</p>
     </div>
-    <a href="#contact" class="btn-ghost">Get a Quote</a>
-  </div>
-</div>`).join('');
+  `).join('');
+
+  if (typeof initScrollReveal === 'function') initScrollReveal();
 }
 
-function buildProcessGrid(steps) {
-  return steps.map((s) => `
-<div class="process-step reveal">
-  <div class="process-step-num">${s.num}</div>
-  <div class="process-icon">${s.icon}</div>
-  <div class="process-step-title">${s.title}</div>
-  <p class="process-step-desc">${s.desc}</p>
-</div>`).join('');
-}
+/* ── FAQ Accordion ── */
+function renderFAQ() {
+  const list = document.getElementById('faq-list');
+  if (!list || typeof FAQ_ITEMS === 'undefined') return;
 
-function buildFAQ(faqItems) {
-  return faqItems.map((item, i) => `
-<div class="faq-item">
-  <button class="faq-question${i === 0 ? ' open' : ''}" aria-expanded="${i === 0}">
-    ${item.q}
-    <span class="faq-icon">+</span>
-  </button>
-  <div class="faq-answer${i === 0 ? ' open' : ''}">
-    <p>${item.a}</p>
-  </div>
-</div>`).join('');
-}
-
-function buildFooter(data) {
-  const cols = data.columns.map((col) => `
-<div class="footer-col">
-  <h4>${col.heading}</h4>
-  <ul>${col.links.map((l) => `<li><a href="${l.href}">${l.label}</a></li>`).join('')}</ul>
-</div>`).join('');
-  const socials = data.socials.map((s) => `<a href="${s.href}" aria-label="${s.label}">${s.label}</a>`).join('');
-  return `
-<footer class="site-footer" id="contact">
-  <div class="footer-top">
-    <div class="footer-brand">
-      <a href="../index.html" class="nav-logo">${SITE_DATA.nav.logo}</a>
-      <p>${data.brand}</p>
+  list.innerHTML = FAQ_ITEMS.map((item, i) => /* html */`
+    <div class="faq-item">
+      <button class="faq-question" data-idx="${i}" aria-expanded="false">
+        <span>${item.q}</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer" id="faq-ans-${i}" role="region">
+        <p>${item.a}</p>
+      </div>
     </div>
-    ${cols}
-  </div>
-  <div class="footer-bottom">
-    <p>${data.copy}</p>
-    <div class="footer-socials">${socials}</div>
-  </div>
-</footer>`;
+  `).join('');
+
+  // Accordion behavior
+  list.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isOpen  = btn.classList.contains('open');
+      // Close all
+      list.querySelectorAll('.faq-question').forEach(b => {
+        b.classList.remove('open');
+        b.setAttribute('aria-expanded', 'false');
+        const ans = list.querySelector('#faq-ans-' + b.dataset.idx);
+        if (ans) ans.classList.remove('open');
+      });
+      // Open clicked if it was closed
+      if (!isOpen) {
+        btn.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        const ans = list.querySelector('#faq-ans-' + btn.dataset.idx);
+        if (ans) ans.classList.add('open');
+      }
+    });
+  });
 }
 
+/* ── Patch Services Hero Image ── */
+function patchServicesHero() {
+  const img = document.querySelector('.services-hero-img');
+  if (img && (img.getAttribute('src').includes('services-hero-bg') || !img.getAttribute('src'))) {
+    img.src = '../images/facade design.jpg';
+  }
+}
+
+/* ── Init ── */
 document.addEventListener('DOMContentLoaded', () => {
-  initLoader(() => document.body.classList.add('loaded'));
+  const boot = () => {
+    buildMarquee(MARQUEE_ITEMS);
+    renderServicesFullGrid();
+    renderProcessGrid();
+    renderFAQ();
+    patchServicesHero();
+  };
 
-  const navContainer    = document.getElementById('navbar-container');
-  const footerContainer = document.getElementById('footer-container');
-  if (navContainer)    navContainer.innerHTML    = buildNavbar(SITE_DATA.nav);
-  if (footerContainer) footerContainer.innerHTML = buildFooter(SITE_DATA.footer);
-
-  const fullGrid = document.getElementById('services-full-grid');
-  if (fullGrid) fullGrid.innerHTML = buildServicesFullGrid(SITE_DATA.servicesFull);
-
-  const processGrid = document.getElementById('process-grid');
-  if (processGrid) processGrid.innerHTML = buildProcessGrid(SITE_DATA.process);
-
-  buildMarquee(document.getElementById('marquee-track'), SITE_DATA.marquee);
-
-  const faqList = document.getElementById('faq-list');
-  if (faqList) faqList.innerHTML = buildFAQ(SITE_DATA.faq);
-
-  initNavScroll(document.getElementById('navbar'));
-  initMobileNav(document.getElementById('hamburger'), document.getElementById('nav-drawer'));
-  initScrollReveal();
-  initCursor(document.getElementById('cursor'), document.getElementById('cursor-follower'));
-  initImgFallbacks();
-  initFAQ();
-  initActiveNav();
+  if (typeof buildMarquee === 'function') {
+    boot();
+  } else {
+    window.addEventListener('load', boot);
+  }
 });
